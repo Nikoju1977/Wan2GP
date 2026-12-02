@@ -57,3 +57,7 @@ Aucune génération accélérée n'est garantie sur un téléphone. Ne stockez p
 Verify the actual GPU, drivers, runtime and selected model license before installation. Record the exact commit, model, resolution, duration, memory and runtime for any authorized benchmark. Test an original synthetic prompt and output only after the environment is qualified. Do not expose an unauthenticated generation service to the internet.
 
 This repository is an upstream WanGP fork, not a proprietary Studio Niko generation engine. No GPU generation, dependency installation, benchmark or deployment was performed in this documentation revision. The upstream README, software and license have not been altered.
+
+## Contrôle statique initial — 2 décembre 2026
+
+La CI proposée vérifie la syntaxe des points d'entrée Python 3.12 et des scripts shell, sans installer les dépendances, charger les modèles ou exécuter une génération. Elle ne valide ni CUDA, ni compatibilité des poids, ni débit de génération, ni qualité des médias. Le README et la licence amont restent inchangés.

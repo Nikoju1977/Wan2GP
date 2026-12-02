@@ -1,0 +1,24 @@
+name: WanGP source syntax baseline
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parse Python entry points without importing dependencies
+        run: python -m py_compile wgp.py setup.py
+      - name: Check shell entry points
+        run: bash -n entrypoint.sh run-docker-cuda-deb.sh
