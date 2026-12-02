@@ -21,4 +21,6 @@ jobs:
       - name: Parse Python entry points without importing dependencies
         run: python -m py_compile wgp.py setup.py
       - name: Check shell entry points
-        run: bash -n entrypoint.sh run-docker-cuda-deb.sh
+        run: |
+          bash -n entrypoint.sh
+          bash -n run-docker-cuda-deb.sh
